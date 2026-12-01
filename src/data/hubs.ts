@@ -10,7 +10,7 @@ export interface Hub {
   link?: { text: string; label: string; href: string };
 }
 
-export const lastReviewed = "10 November 2026";
+export const lastReviewed = "1 December 2026";
 
 export const hubs: Hub[] = [
   {
@@ -152,7 +152,7 @@ export const hubs: Hub[] = [
       {
         "role": "Analyst",
         "question": "Can I take an answer to Excel, and who can open that file?",
-        "answer": "Yes. In Teams, the Excel button in Mark Your Data Assistant creates a file from the result of your own question, with real numbers and dates. The download link works once and expires within minutes. Limiting downloads to the signed-in user in your own organisation is in development."
+        "answer": "Yes. In Teams, the Excel button in Mark Your Data Assistant creates a file from the result of your own question, with real numbers and dates. The download link works once and expires within minutes. The download needs a sign-in with your organisation's Microsoft account and works only for the person who asked."
       },
       {
         "role": "Business user",
@@ -306,12 +306,12 @@ export const hubs: Hub[] = [
     "slug": "security-and-privacy",
     "title": "Is it safe for our data?",
     "card": "Read-only access, checked queries, and AI providers you choose.",
-    "description": "Mark Your Data Assistant reads your warehouse with a read-only account and checks every query. You choose the AI providers and configure what they see and what gets stored.",
-    "summary": "Mark Your Data Assistant reads your warehouse with a read-only account and checks every query before it runs. You choose the AI providers, and you configure what they see and what the assistant stores, so your company can make its own assessment.",
+    "description": "Mark Your Data Assistant reads your warehouse with a read-only service account per role and checks every query. You choose the AI providers and configure what they see and what gets stored.",
+    "summary": "Mark Your Data Assistant reads your warehouse with a read-only service account per role and checks every query before it runs. You choose the AI providers, and you configure what they see and what the assistant stores, so your company can make its own assessment.",
     "how": [
       {
         "lead": "Read-only, with checks.",
-        "text": "The assistant uses a read-only account. A SQL guard allows one SELECT statement on approved tables, with limits on the data it fetches."
+        "text": "The assistant uses read-only service accounts, one per role. A SQL guard allows one SELECT statement on approved tables, with limits on the data it fetches."
       },
       {
         "lead": "You choose the AI partners.",
@@ -348,7 +348,7 @@ export const hubs: Hub[] = [
       {
         "role": "Manager",
         "question": "Can the assistant change or delete data in our warehouse?",
-        "answer": "No. Mark Your Data Assistant queries your warehouse through a read-only account, so it has no permission to change or delete data. As a second line of defence, every query must first pass a SQL guard, which allows one SELECT statement on approved tables. The AI never runs SQL itself."
+        "answer": "No. Mark Your Data Assistant queries your warehouse through read-only service accounts, one per role, so it has no permission to change or delete data. As a second line of defence, every query must first pass a SQL guard, which allows one SELECT statement on approved tables. The AI never runs SQL itself."
       },
       {
         "role": "Manager",
@@ -358,7 +358,7 @@ export const hubs: Hub[] = [
       {
         "role": "Analytics engineer",
         "question": "Do users only see the data they're allowed to see?",
-        "answer": "Not per user yet. Mark Your Data Assistant queries through one read-only account today, so every user can reach what that account can read, and you decide what that is. Signing users in through the platform's own authentication, so its access rules apply per user, is on the roadmap."
+        "answer": "Per role, yes. Each role queries BigQuery through its own read-only service account, so BigQuery enforces what each role may see, and users not on the list get no answer. Per user, with each person's own warehouse permissions, is on the roadmap. The log shows which role answered each question, so you can check it."
       },
       {
         "role": "Manager",
@@ -381,7 +381,7 @@ export const hubs: Hub[] = [
     "how": [
       {
         "lead": "What it works with today.",
-        "text": "BigQuery with a read-only account, a dbt semantic layer, and Microsoft Teams or Slack."
+        "text": "BigQuery with a read-only service account per role, a dbt semantic layer, and Microsoft Teams or Slack."
       },
       {
         "lead": "Questions to ask any vendor.",
@@ -410,7 +410,7 @@ export const hubs: Hub[] = [
       {
         "role": "Analytics engineer",
         "question": "Which warehouses does Mark Your Data Assistant support today?",
-        "answer": "Mark Your Data Assistant supports BigQuery today, through a read-only account. Teams on Snowflake, Databricks or another platform can tell us what they use, because we build the next connection with a design partner. Support for other warehouses therefore follows a real project rather than a published list of connectors."
+        "answer": "Google BigQuery today. Snowflake and Amazon Redshift are next, each built together with a client. On another platform? Tell us."
       },
       {
         "role": "Manager",

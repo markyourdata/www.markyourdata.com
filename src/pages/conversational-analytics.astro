@@ -67,7 +67,7 @@ const pilotSetup = [
 ];
 
 const security = [
-  "The assistant reads your warehouse through a read-only service account, with a cap on the data a query may scan.",
+  "The assistant reads your warehouse through a read-only service account per role, with a cap on the data a query may scan.",
   "Every query passes a SQL guard before it runs. The guard allows one read-only statement, on approved tables only, with a row limit. The AI never runs SQL itself.",
   "By default, logs and traces replace names and IDs from query results with the column name; the question and SQL are kept as typed. This setting decides what is stored, not what your AI provider receives.",
   "Users are told they are talking to an AI assistant, as article 50 of the AI Act requires.",
@@ -253,7 +253,7 @@ const security = [
           </p>
           <h3>Requirement</h3>
           <p>
-            dbt Core 1.11 with at least one metric or saved query, and the generated dbt artifacts. Your team builds the
+            dbt Core 1.11 or 1.12 with at least one metric or saved query, and the generated dbt artifacts. Your team builds the
             semantic layer from there, one question at a time.
           </p>
         </div>
