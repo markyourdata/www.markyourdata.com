@@ -1052,3 +1052,28 @@ form .button {
   color: #8a5d00;
   margin-bottom: var(--space-sm);
 }
+
+/* Homepage */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.button--secondary {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+.button--secondary:hover {
+  background: var(--white);
+  color: var(--charcoal);
+}
+.grid--four {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.promise-line {
+  margin-top: var(--space-xl);
+  text-align: center;
+}
