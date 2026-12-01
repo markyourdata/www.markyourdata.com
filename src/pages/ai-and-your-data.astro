@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+const cover = [
+  "How your team uses AI with company data today, or plans to.",
+  "The four risks in your situation: wrong numbers, leaked data, runaway costs and lock-in.",
+  "Which of your questions are exploring questions, where a best guess helps, and which are the numbers you decide on, which must be the official number.",
+];
+
+const compare = [
+  "Answers that don't match your reports.",
+  "Questions that gave a different answer the second time.",
+  "Questions with no agreed number at all.",
+];
+---
+
+<Base
+  title="A free hour on AI and your data"
+  description="Tell us how your team uses AI with company data today, or plans to. In one free hour we go through the risks with you and show which numbers to secure first."
+>
+  <Hero
+    title="A free hour on AI and your data"
+    tagline="Tell us how your team uses AI with company data today, or plans to. We go through the risks with you and show which numbers to secure first."
+    photo="/assets/photos/webp/photo_22.webp"
+  >
+    <p class="hero-actions">
+      <a class="button" href="#book">Schedule a call</a>
+    </p>
+  </Hero>
+
+  <section>
+    <div class="container container--narrow">
+      <h2>What we cover</h2>
+      <ul>
+        {cover.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>You don't need to prepare anything.</p>
+    </div>
+  </section>
+
+  <section class="section--gray">
+    <div class="container container--narrow">
+      <h2>Already asked an AI some questions?</h2>
+      <p>
+        Bring a few, with the answers you got and the matching figures from your own reports. We compare them with you and
+        look for:
+      </p>
+      <ul>
+        {compare.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>
+        A number you decide on that doesn't match your reports is where to start. Your own reports are the reference, so we
+        don't judge which answer is right, and we don't need access to your data.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container container--narrow">
+      <h2>What you leave with</h2>
+      <p>Which risks apply to you, which numbers to secure first, and a way forward that fits:</p>
+      <ul>
+        <li>
+          <strong>Fix it internally.</strong> Agree the definitions with finance and clean up the sources, so reports and AI
+          draw on the same numbers.
+        </li>
+        <li>
+          <strong>Use the assistant, if it fits better.</strong> Every answer uses your agreed definitions, says whether it's
+          the official number, and gets better with every question.
+        </li>
+        <li><strong>Or both.</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section--gray" id="book">
+    <div class="container contact">
+      <div>
+        <h2>Schedule a call</h2>
+        <p>Tell us a little about your team and how it uses AI. We'll get back to you to plan the hour.</p>
+      </div>
+      <ContactForm
+        subject="AI conversation"
+        messageLabel="How does your team use AI with company data?"
+        messagePlaceholder="For example: our management team asks Copilot about margin and revenue per category."
+        button="Schedule a call"
+      />
+    </div>
+  </section>
+</Base>
