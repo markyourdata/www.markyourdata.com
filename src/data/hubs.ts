@@ -178,7 +178,7 @@ export const hubs: Hub[] = [
       },
       {
         "lead": "Checks run where you already work.",
-        "text": "The validate command runs in your dbt CI, and reports per domain which metrics and saved queries it can use, and which facts it found."
+        "text": "One command in your dbt CI checks your dbt artifacts and publishes them, and never publishes a set that fails the check. The validate command reports per domain which metrics and saved queries it can use, and which facts it found."
       },
       {
         "lead": "Your labels and values stay in your project.",
@@ -218,7 +218,7 @@ export const hubs: Hub[] = [
       {
         "role": "Analytics engineer",
         "question": "Does Mark Your Data Assistant work with open-source dbt Core?",
-        "answer": "Yes. Mark Your Data Assistant works with open-source dbt Core: it reads the artifacts your dbt project generates and uses MetricFlow, which is open source, to compile governed SQL. It needs no dbt platform account, only a semantic layer in your project and those artifacts published where the assistant can read them."
+        "answer": "Yes. Mark Your Data Assistant works with open-source dbt Core: it reads the artifacts your dbt project generates and uses MetricFlow, which is open source, to compile governed SQL. It needs no dbt platform account, only a semantic layer in your project and those artifacts published with one command, which a CI job runs after every merge."
       },
       {
         "role": "Analytics engineer",
