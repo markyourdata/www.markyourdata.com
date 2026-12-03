@@ -52,6 +52,18 @@ Two things to watch for when testing locally:
 - `public/robots.txt` points to `sitemap-index.xml`, which `@astrojs/sitemap` generates. `/demo` and `/thank-you` are left out of the sitemap, and are `noindex`.
 - The IndexNow key file is in `public/`. It's meant to be public. Google doesn't use IndexNow.
 
+## Shared house rules
+
+The documents repository (`../myd-docs-typst`) holds the house rules for all Mark Your Data writing. The site follows them too; read them before changing copy:
+
+- `guide/structure.md`: the pyramid, and rule 9, **benefit first, then the proof**. Every card, heading and table cell says what the reader gets; the mechanism follows as proof.
+- `guide/voice.md`: tone and our own terms ("official number" and "exploratory answer", never "best guess").
+- `guide/claims.md` and `guide/releases/`: what we may say about the product, the licence model (onboarding fee, a one-month pilot, a yearly licence) and the roadmap.
+- `guide/phrases.md`: bad and better examples. Don't repeat a "Bad" pattern.
+- `clients/tikkie/2026-12-02-presales.typ`: the reference for how we now explain the product to a client.
+
+Where these conflict with the rules below, the rules below win for the website (English, no prices).
+
 ## Content rules
 
 Copy follows `copy_guide.md`, with these rules taking priority:

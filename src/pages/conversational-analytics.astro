@@ -14,11 +14,11 @@ const columns = [
     text: "Governed answers use your dbt metrics, so returns and cancellations are handled exactly as your metric defines them.",
   },
   {
-    title: "Real questions become your backlog",
+    title: "You know what to define next",
     text: "The log shows which questions were unverified and why users gave a 👎. “Data is missing or incomplete” on an unverified answer points at a metric to add.",
   },
   {
-    title: "Measure coverage, not opinions",
+    title: "Proof that the answers get better",
     text: "The coverage scan shows how many of your team's questions are governed, before and after every change in dbt.",
   },
 ];
@@ -26,19 +26,19 @@ const columns = [
 const roles = [
   {
     title: "Managers",
-    text: "Every answer says whether it uses a definition the data team reviewed in dbt. A ✅ Governed answer uses the same metric definition as your dashboard. A ⚠️ Unverified answer tells you to check it before you rely on it.",
+    text: "You know which numbers to decide on. Every answer says whether it uses a definition the data team reviewed in dbt. A ✅ Governed answer uses the same metric definition as your dashboard. A ⚠️ Unverified answer tells you to check it before you rely on it.",
   },
   {
     title: "Data engineers",
-    text: "The log reports show what the business asks, which answers were governed, and why users gave a 👎. You close a gap with a metric or saved query in a normal dbt pull request, and the coverage scan shows the effect.",
+    text: "You work on what the business actually asks. The log reports show what it asks, which answers were governed, and why users gave a 👎. You close a gap with a metric or saved query in a normal dbt pull request, and the coverage scan shows the effect.",
   },
   {
     title: "Analysts",
-    text: "Questions covered by a metric or saved query get answered in Teams, without an analyst writing a query. For anything else, “Show SQL” shows exactly what ran, so you can review it.",
+    text: "Fewer ad-hoc queries to write. Questions covered by a metric or saved query get answered in Teams. For anything else, “Show SQL” shows exactly what ran, so you can review it.",
   },
   {
     title: "Business users",
-    text: "Ask in Dutch or English in Teams. Answers took 3 to 8 seconds in testing on sample data. If a dashboard raises a question, ask for a breakdown or a follow-up in the same chat.",
+    text: "Answers without waiting for the data team. Ask in Dutch or English in Teams. Answers took 3 to 8 seconds in testing on sample data. If a dashboard raises a question, ask for a breakdown or a follow-up in the same chat.",
   },
 ];
 
@@ -57,27 +57,40 @@ const connectorsToday = [
   "Warehouse: BigQuery",
   "AI providers: Gemini on Vertex AI, OpenAI, Mistral (EU endpoint) and any OpenAI-compatible gateway",
   "Chat: Microsoft Teams (Slack is also available)",
+  "Your own app: an HTTP API, with streaming answers and feedback",
   "Observability: your observability tool, such as LangWatch, Langfuse, Arize Phoenix or others, through OpenTelemetry",
 ];
 
 const pilotSetup = [
-  "Installing the app in your Microsoft 365 tenant",
-  "Connecting your warehouse, and a CI job that publishes your dbt artifacts after every merge",
-  "Checking every connection before the first question",
-  "Choosing your AI provider",
+  "installs the app in your Microsoft 365 tenant",
+  "connects your warehouse, and adds a CI job that publishes your dbt artifacts after every merge",
+  "checks every connection before the first question",
+  "chooses your AI provider",
 ];
 
 const security = [
-  "The assistant reads your warehouse through a read-only service account per role, with a cap on the data a query may scan.",
-  "Every query passes a SQL guard before it runs. The guard allows one read-only statement, on approved tables only, with a row limit. The AI never runs SQL itself.",
-  "By default, logs and traces replace names and IDs from query results with the column name; the question and SQL are kept as typed. This setting decides what is stored, not what your AI provider receives.",
-  "Users are told they are talking to an AI assistant, as article 50 of the AI Act requires.",
+  {
+    lead: "Each role reads only what it may.",
+    text: "The assistant reads your warehouse through a read-only service account per role, with a cap on the data a query may scan.",
+  },
+  {
+    lead: "AI can't change anything.",
+    text: "Every query passes a SQL guard before it runs. The guard allows one read-only statement, on approved tables only, with a row limit. The AI never runs SQL itself.",
+  },
+  {
+    lead: "Names and IDs stay out of your logs by default.",
+    text: "Logs and traces replace names and IDs from query results with the column name; the question and SQL are kept as typed. This setting decides what is stored, not what your AI provider receives.",
+  },
+  {
+    lead: "Users know they're talking to an AI.",
+    text: "The assistant tells them, as article 50 of the AI Act requires.",
+  },
 ];
 ---
 
 <Base
   title="Mark Your Data Assistant: conversational analytics for dbt teams"
-  description="Mark Your Data Assistant answers business questions in Microsoft Teams from your dbt semantic layer and labels every answer as governed or unverified. It runs in your own cloud, and you configure it with the AI providers you choose and contract directly."
+  description="Business users ask in Microsoft Teams, and every answer from Mark Your Data Assistant says whether it comes from a governed definition in your dbt semantic layer. Your team installs it in your own cloud, with the AI providers you choose and contract directly."
   image={demoVideo.shareImage}
 >
   <Hero
@@ -89,9 +102,9 @@ const security = [
   <section>
     <div class="container">
       <p class="lead">
-        Mark Your Data Assistant answers business questions in Microsoft Teams from your dbt semantic layer. Every answer
-        says whether it comes from a governed definition. Questions that aren't governed yet become the data team's
-        backlog, and the data team closes each gap with a change in dbt.
+        Your colleagues get answers in Microsoft Teams, and every answer says whether it comes from a governed definition
+        in your dbt semantic layer. Questions that aren't covered yet show your data team what to add next. Each gap
+        closes with a change in dbt.
       </p>
       <DemoVideo />
       <p class="video-caption">Your team names the assistant, and colleagues see that name in Teams.</p>
@@ -100,7 +113,7 @@ const security = [
 
   <section class="section--gray">
     <div class="container">
-      <h2>From unverified to governed</h2>
+      <h2>One definition in dbt, and the answer is governed for everyone</h2>
       <div class="chat" aria-label="Example conversation">
         <p class="chat-badge">Demo with sample data, with query results shared with the AI</p>
         <p class="msg msg--user">What was our total revenue in 2025?</p>
@@ -112,7 +125,7 @@ const security = [
         <div class="msg msg--bot">
           <p>About EUR 489.</p>
           <p class="answer-label">
-            ⚠️ Unverified: no definition in the semantic layer covers this question, so the SQL was written for it.
+            ⚠️ Unverified: no definition in the semantic layer covers this question, so AI wrote the SQL for it.
           </p>
         </div>
         <p class="chat-divider">The data team adds “average order value” to dbt.</p>
@@ -127,10 +140,10 @@ const security = [
 
   <section>
     <div class="container">
-      <h2>How it works</h2>
+      <h2>Answers colleagues can check, and gaps your team can close</h2>
       <ol class="steps">
         <li>
-          <h3>Ask it in Teams</h3>
+          <h3>Answers where colleagues already work</h3>
           <p>
             Colleagues ask in a personal chat in Microsoft Teams, in Dutch or English, and the assistant answers in the
             language of the question. Follow-up questions keep the context of the conversation; typing “new” starts a fresh
@@ -142,11 +155,11 @@ const security = [
           </p>
         </li>
         <li>
-          <h3>Honest when it's not sure</h3>
+          <h3>Everyone sees which numbers to decide on</h3>
           <p>Every answer from the data carries one of two labels:</p>
           <p class="answer-label">✅ Governed: calculated with Revenue from the semantic layer.</p>
           <p class="answer-label">
-            ⚠️ Unverified: no definition in the semantic layer covers this question, so the SQL was written for it. Check it
+            ⚠️ Unverified: no definition in the semantic layer covers this question, so AI wrote the SQL for it. Check it
             before you rely on it.
           </p>
           <p>
@@ -156,7 +169,7 @@ const security = [
           </p>
         </li>
         <li>
-          <h3>Feedback that reaches the data team</h3>
+          <h3>The data team learns what went wrong, and where</h3>
           <p>
             Every answer has 👍 and 👎. A 👎 asks “What went wrong?” and requires a reason, such as “The numbers look wrong”
             or “Data is missing or incomplete”, plus an optional comment.
@@ -167,7 +180,7 @@ const security = [
           </p>
         </li>
         <li>
-          <h3>Captured in dbt</h3>
+          <h3>Fixed once, governed for everyone</h3>
           <p>
             The data team closes a gap by adding a metric or saved query in dbt, through a normal pull request that is
             reviewed and tested. No prompt tuning.
@@ -221,16 +234,13 @@ const security = [
 
   <section class="section--gray">
     <div class="container">
-      <h2>Why are the model calls small?</h2>
+      <h2>The AI gets only what the question needs</h2>
       <p>
-        Mark Your Data Assistant prunes your dbt artifacts to the tables you expose and leaves out model SQL. When the AI
-        writes SQL, it gets the most relevant tables within a token budget. For a governed answer, the AI chooses the metric
-        and fills in the details, and MetricFlow writes the SQL.
+        The AI sees only the tables you expose, never your model SQL: Mark Your Data Assistant prunes your dbt artifacts
+        before they reach it. When the AI writes SQL, it gets the most relevant tables within a token budget. For a
+        governed answer, the AI chooses the metric and fills in the details, and MetricFlow writes the SQL.
       </p>
-      <p>
-        The assistant records tokens and cost per request. If your conversational analytics bill is higher than you
-        expected, you can compare these figures with your current tool.
-      </p>
+      <p>The assistant records tokens and cost per request, so you see what each question uses.</p>
     </div>
   </section>
 
@@ -249,8 +259,9 @@ const security = [
             {connectorsToday.map((item) => <li>{item}</li>)}
           </ul>
           <p>
-            Mark Your Data Assistant is vendor-agnostic: the cloud, the warehouse, the AI provider and the observability
-            tool are connectors. Mark Your Data adds new connectors one client at a time, as part of a pilot.
+            You keep your own suppliers: the cloud, the warehouse, the AI provider and the observability tool are each a
+            connector. We build a missing connector with you, as part of your onboarding. Claude and Microsoft Copilot,
+            through MCP, are next: developed with our pilot clients.
           </p>
           <h3>Requirement</h3>
           <p>
@@ -264,7 +275,7 @@ const security = [
 
   <section class="section--gray">
     <div class="container">
-      <h2>Security and data</h2>
+      <h2>You stay in control of your data</h2>
       <h3>Does data leave your environment?</h3>
       <p>
         Yes, some data does, and you control how much. Mark Your Data Assistant runs in your own cloud and reads your
@@ -291,7 +302,7 @@ const security = [
       </p>
       <p><strong>Your chat tool</strong> carries the questions and answers, such as Microsoft Teams in your own tenant.</p>
       <p>
-        <strong>Mark Your Data</strong> will collect daily and monthly usage counts from your installation, such as active
+        <strong>Mark Your Data</strong> collects daily and monthly usage counts from your installation, such as active
         users, questions, tokens and cost, to support your installation and keep improving the product. These counts contain no query
         results, question text, SQL, answers or user IDs. Anything more sensitive will be collected only if you explicitly
         want that, and pseudonymised.
@@ -299,22 +310,25 @@ const security = [
       <p>Logs and traces stay in your environment unless you send them to another tool.</p>
       <h3>Security controls</h3>
       <ul>
-        {security.map((item) => <li>{item}</li>)}
+        {
+          security.map((item) => (
+            <li>
+              <strong>{item.lead}</strong> {item.text}
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2>Why Mark Your Data</h2>
+      <h2>You work directly with the person who built it</h2>
+      <p>When something needs fixing, you're one phone call away and first in line.</p>
       <p>
         Conversational analytics is where analytics, data engineering and AI engineering meet, and Mark Schep has done all
         three jobs. Mark Your Data Assistant builds on that experience: the dbt semantic layer from data engineering, the
         guardrails and observability from AI engineering, and the questions the business actually asks from analytics.
-      </p>
-      <p>
-        You work directly with the person who built it. When something needs fixing, you're one phone call away and first
-        in line.
       </p>
       <blockquote class="pull-quote">
         With a large cloud vendor you're a ticket number. With Mark Your Data you're a phone call away from the person who
@@ -333,38 +347,47 @@ const security = [
 
   <section class="section--gray">
     <div class="container">
-      <h2 id="start">How to start</h2>
+      <h2 id="start">Know in one month whether it works for your team</h2>
       <div class="grid">
         <div class="card">
-          <h3>Fit check</h3>
+          <h3>Fit check: know whether it fits your stack</h3>
           <p>
-            A fit check tells you whether Mark Your Data Assistant fits your stack. Mark Your Data interviews the business
-            and holds technical talks with the data team about your dbt project and semantic layer, your warehouse, your
-            cloud setup and your Microsoft 365 tenant.
+            A fit check tells you whether Mark Your Data Assistant fits your stack. We interview the business. With your
+            data team we go through your dbt project, warehouse, cloud setup and Microsoft 365 tenant.
           </p>
         </div>
         <div class="card">
-          <h3>Pilot on your own cloud</h3>
-          <p class="price">One quarter</p>
+          <h3>Onboarding: everything to start quickly</h3>
           <p>
-            A pilot is a proof of concept that runs for one quarter in your own cloud environment. Colleagues ask their
-            real questions in Teams from the first day, and the pilot proves two things: that the assistant works on your
-            stack, and that it adds value for your team.
+            A one-time onboarding fee covers the start. Your own platform team installs the assistant in your own cloud, so
+            you keep control.
           </p>
           <p>
-            At the end of the quarter you decide to keep the assistant and scale it, since it already runs in your
-            environment, or to stop. Setting up together covers:
+            We deliver the software, documentation, deployment examples and support. We build what your pilot needs that
+            doesn't exist yet, train your users and guide the pilot. With our support, your team:
           </p>
           <ul>
             {pilotSetup.map((item) => <li>{item}</li>)}
           </ul>
         </div>
         <div class="card">
-          <h3>Pilot when the fit isn't exact</h3>
+          <h3>One-month pilot: know quickly whether it works</h3>
           <p>
-            A pilot is still possible when your stack isn't a 100% match. On Snowflake, Databricks or another chat tool? Mark
-            Your Data can add a connector as part of the pilot.
+            The pilot is part of the onboarding. A pilot group asks its real questions in one channel first, Teams by
+            default: everyone knows it, and results download to Excel.
           </p>
+          <p>You agree on success criteria up front, and at the end of the month you decide whether to continue.</p>
+        </div>
+        <div class="card">
+          <h3>Yearly licence: safe, and better with every release</h3>
+          <p>
+            Your team doesn't have to build or maintain it. Every release brings security updates and better answers, and
+            new channels as they come. You get support when something doesn't work.
+          </p>
+        </div>
+        <div class="card">
+          <h3>A pilot, even when your stack isn't an exact fit</h3>
+          <p>On Snowflake, Amazon Redshift or another chat tool? We can build the connector as part of your onboarding.</p>
         </div>
       </div>
     </div>
@@ -395,7 +418,7 @@ const security = [
   </section>
 
   <Cta
-    text="Start with a fit check to see whether Mark Your Data Assistant fits your stack, or with a one-quarter pilot on your own cloud."
+    text="Start with a fit check to see whether Mark Your Data Assistant fits your stack. Then an onboarding with a one-month pilot shows whether it works for your team."
     photo="/assets/photos/webp/photo_38.webp"
   />
 </Base>

@@ -4,30 +4,35 @@ interface Props {
   messageLabel?: string;
   messagePlaceholder?: string;
   button?: string;
+  lang?: "en" | "nl";
 }
+const nl = Astro.props.lang === "nl";
 const {
   subject = "New contact from Mark Your Data website",
-  messageLabel = "How can we help?",
-  messagePlaceholder = "Tell us about your data challenge or question...",
-  button = "Send message",
+  messageLabel = nl ? "Je bericht" : "How can we help?",
+  messagePlaceholder = nl ? "Waar kan ik je mee helpen?" : "Tell us about your data challenge or question...",
+  button = nl ? "Versturen" : "Send message",
 } = Astro.props;
+const label = nl
+  ? { name: "Naam", namePh: "Je naam", company: "Bedrijf", companyPh: "Je bedrijf", email: "E-mail", emailPh: "jij@voorbeeld.nl", phone: "Telefoon (als je teruggebeld wilt worden)" }
+  : { name: "Name", namePh: "Your full name", company: "Company", companyPh: "Your company name", email: "Email", emailPh: "your@email.com", phone: "Phone (if you'd like a callback)" };
 ---
 
 <form class="contact-form" action="https://formspree.io/f/mojvgzzn" method="POST">
   <div class="form-group">
-    <label for="name">Name *</label>
-    <input type="text" id="name" name="name" required placeholder="Your full name" autocomplete="name" />
+    <label for="name">{label.name} *</label>
+    <input type="text" id="name" name="name" required placeholder={label.namePh} autocomplete="name" />
   </div>
   <div class="form-group">
-    <label for="company">Company</label>
-    <input type="text" id="company" name="company" placeholder="Your company name" autocomplete="organization" />
+    <label for="company">{label.company}</label>
+    <input type="text" id="company" name="company" placeholder={label.companyPh} autocomplete="organization" />
   </div>
   <div class="form-group">
-    <label for="email">Email *</label>
-    <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email" />
+    <label for="email">{label.email} *</label>
+    <input type="email" id="email" name="email" required placeholder={label.emailPh} autocomplete="email" />
   </div>
   <div class="form-group">
-    <label for="phone">Phone (if you'd like a callback)</label>
+    <label for="phone">{label.phone}</label>
     <input type="tel" id="phone" name="phone" placeholder="+31 6 1234 5678" autocomplete="tel" />
   </div>
   <div class="form-group">

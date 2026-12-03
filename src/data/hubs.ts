@@ -10,7 +10,7 @@ export interface Hub {
   link?: { text: string; label: string; href: string };
 }
 
-export const lastReviewed = "1 December 2026";
+export const lastReviewed = "3 December 2026";
 
 export const hubs: Hub[] = [
   {
@@ -363,7 +363,7 @@ export const hubs: Hub[] = [
       {
         "role": "Manager",
         "question": "What does Mark Your Data receive from our installation?",
-        "answer": "Mark Your Data will collect daily and monthly usage counts from your installation, such as active users, questions, tokens and cost, to support your installation and keep improving the product. These counts contain no query results, question text, SQL, answers or user IDs. Anything more sensitive will be collected only if you explicitly want that, and pseudonymised."
+        "answer": "Mark Your Data collects daily and monthly usage counts from your installation, such as active users, questions, tokens and cost, to support your installation and keep improving the product. These counts contain no query results, question text, SQL, answers or user IDs. Anything more sensitive will be collected only if you explicitly want that, and pseudonymised."
       },
       {
         "role": "Manager",
@@ -381,7 +381,7 @@ export const hubs: Hub[] = [
     "how": [
       {
         "lead": "What it works with today.",
-        "text": "BigQuery with a read-only service account per role, a dbt semantic layer, and Microsoft Teams or Slack."
+        "text": "BigQuery with a read-only service account per role, a dbt semantic layer, and Microsoft Teams, Slack or your own app through an HTTP API."
       },
       {
         "lead": "Questions to ask any vendor.",
@@ -393,7 +393,7 @@ export const hubs: Hub[] = [
       },
       {
         "lead": "Other platforms.",
-        "text": "On Snowflake, Databricks or another chat tool? Tell us, because we build the next connection with a design partner."
+        "text": "On Snowflake, Databricks or another chat tool? Tell us: we build the next connection with a client, as part of its onboarding."
       }
     ],
     "roles": [
@@ -415,12 +415,12 @@ export const hubs: Hub[] = [
       {
         "role": "Manager",
         "question": "We use Databricks: should we use Genie instead?",
-        "answer": "Genie is the simpler choice if your definitions live in Databricks and you don't use dbt, because Genie is built into that platform. Mark Your Data Assistant answers from dbt definitions and doesn't support Databricks yet. If your definitions live in dbt, a design partnership is the way in."
+        "answer": "Genie is the simpler choice if your definitions live in Databricks and you don't use dbt, because Genie is built into that platform. Mark Your Data Assistant answers from dbt definitions and doesn't support Databricks yet. If your definitions live in dbt, we can build the connection with you as part of your onboarding."
       },
       {
         "role": "Manager",
         "question": "We use Snowflake: when is Cortex Analyst the better choice?",
-        "answer": "Cortex Analyst is the simpler choice if your definitions live in Snowflake and you don't use dbt, because Cortex Analyst is built into that platform. Mark Your Data Assistant answers from dbt definitions and doesn't support Snowflake yet. If your definitions live in dbt, a design partnership is the way in."
+        "answer": "Cortex Analyst is the simpler choice if your definitions live in Snowflake and you don't use dbt, because Cortex Analyst is built into that platform. Mark Your Data Assistant answers from dbt definitions and doesn't support Snowflake yet. If your definitions live in dbt, we can build the connection with you as part of your onboarding."
       },
       {
         "role": "Manager",
@@ -430,7 +430,7 @@ export const hubs: Hub[] = [
       {
         "role": "Analytics engineer",
         "question": "What happens when you add support for our platform?",
-        "answer": "We build the connection with you as a design partner. Mark Your Data Assistant keeps the same labels and SQL guard: a new warehouse is a new connection behind them, and another semantic layer gets its own adapter. Your definitions stay where they are, and the assistant reads them from there."
+        "answer": "We build the connection with you, as part of your onboarding. Mark Your Data Assistant keeps the same labels and SQL guard: a new warehouse is a new connection behind them, and another semantic layer gets its own adapter. Your definitions stay where they are, and the assistant reads them from there."
       }
     ]
   }
@@ -457,12 +457,12 @@ export const costHub: Hub = {
     {
       "role": "Manager",
       "question": "How much does conversational analytics cost?",
-      "answer": "Conversational analytics costs hosting, model usage, warehouse usage, a licence and your team's time. For Mark Your Data Assistant, the licence is setup plus a yearly service, per organisation, priced after the POC. Hosting and warehouse usage run on your own cloud accounts. The real cost is people: who defines the metrics and who acts on the gaps."
+      "answer": "Conversational analytics costs hosting, model usage, warehouse usage, a licence and your team's time. Mark Your Data Assistant has a one-time onboarding fee, which includes a one-month pilot, and then a yearly licence. We agree on both in a conversation, based on scope and expected use. Hosting and warehouse usage run on your own cloud accounts. The real cost is people: who defines the metrics and who acts on the gaps."
     },
     {
       "role": "Analytics engineer",
       "question": "What does one question cost in AI and warehouse usage?",
-      "answer": "With Gemini, model usage for Mark Your Data Assistant is under one cent per question on average, measured across our demo runs on sample data, because a fixed pipeline has no agent loop and the model picks an existing metric instead of writing SQL. It depends on the provider, models and task complexity. Warehouse cost depends on data scanned."
+      "answer": "With Gemini, model usage for Mark Your Data Assistant is under one cent per question on average, measured across our demo runs on sample data, because a fixed pipeline has no agent loop and the model picks an existing metric instead of writing SQL. It depends on the provider, the models, the task and the size of your dbt project. Warehouse cost depends on data scanned."
     },
     {
       "role": "Analytics engineer",
@@ -473,11 +473,6 @@ export const costHub: Hub = {
       "role": "Manager",
       "question": "How do we build the business case for conversational analytics?",
       "answer": "Start with the time your team spends on ad-hoc questions today, using your own numbers. Then compare building it yourself, a platform assistant and Mark Your Data Assistant on total cost, including who does the loop and how portable your definitions are."
-    },
-    {
-      "role": "Manager",
-      "question": "Isn't a platform assistant like Genie or Copilot cheaper?",
-      "answer": "Often cheaper to start, yes. Genie One and Genie Agents are free for users through 31 January 2027, and Copilot in Power BI needs paid capacity. So ask what a question costs once billing starts, and how you keep control of gaps and spend. Mark Your Data Assistant logs cost per request and closes the loop to your data team."
     }
   ]
 };

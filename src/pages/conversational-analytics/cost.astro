@@ -15,7 +15,7 @@ const drivers = [
     driver: "LLM usage",
     drives: "Tokens per question and the model you choose.",
     expect:
-      "With Gemini, under one cent per question on average, measured across our demo runs on sample data. It depends on the provider, models and task complexity.",
+      "With Gemini, under one cent per question on average, measured across our demo runs on sample data. It depends on the provider, the models, the task and the size of your dbt project.",
     down: "A fixed pipeline without an agent loop. Where a metric exists, the model picks it instead of writing SQL. Result rows go to the model only if you allow it. Routing can run on a small decision model. Cost per request is in the log, with a limit per request.",
   },
   {
@@ -28,8 +28,8 @@ const drivers = [
   {
     driver: "Licence",
     drives: "Mark Your Data.",
-    expect: "Setup plus a yearly service, per organisation, priced after the POC.",
-    down: "You decide after the POC, once you've seen it work on your own questions.",
+    expect: "A one-time onboarding fee, which includes a one-month pilot, then a yearly licence. We agree on both in a conversation, based on scope and expected use.",
+    down: "You decide after the one-month pilot, against success criteria agreed up front.",
   },
   {
     driver: "Maintenance time",
@@ -38,11 +38,6 @@ const drivers = [
     down: "The closed loop: the log shows which gaps users hit and why, and a fix is one dbt pull request, so you fix what users actually hit, once.",
   },
 ];
-
-const genie = {
-  text: "free for users through 31 January 2027",
-  href: "https://docs.databricks.com/aws/en/genie/monitor-cost",
-};
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -122,24 +117,13 @@ const faqJsonLd = {
       <h2>Questions and answers</h2>
       <div class="faq">
         {
-          hub.qa.map((item) => {
-            const parts = item.answer.split(genie.text);
-            return (
-              <details>
-                <summary>{item.question}</summary>
-                <p class="card-meta">{item.role}</p>
-                <p>
-                  {parts.length === 2 ? (
-                    <>
-                      {parts[0]}<a class="text-link" href={genie.href} rel="noopener">{genie.text}</a>{parts[1]}
-                    </>
-                  ) : (
-                    item.answer
-                  )}
-                </p>
-              </details>
-            );
-          })
+          hub.qa.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p class="card-meta">{item.role}</p>
+              <p>{item.answer}</p>
+            </details>
+          ))
         }
       </div>
       <p class="more-link">

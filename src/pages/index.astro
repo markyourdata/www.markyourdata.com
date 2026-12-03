@@ -16,8 +16,8 @@ const promises = [
     text: "The AI sees only what you allow, through the AI providers you choose.",
   },
   {
-    title: "Costs you can predict",
-    text: "You see what every question costs, and you set the limits.",
+    title: "Costs you control",
+    text: "You set the limits, and see the AI cost of every question.",
   },
   {
     title: "Knowledge you keep",
@@ -30,27 +30,27 @@ const risks = [
     risk: "Wrong numbers",
     without:
       "In a published test, leading AI models from Anthropic and OpenAI got about 1 in 3 answers wrong on a realistic business database, and still 1 in 10 or more after the data was tidied up. Two people ask the same question and get two numbers.",
-    with: "Answers use your agreed definitions and say whether they are official. Same question, same official number, for everyone.",
+    with: "You know which numbers to decide on: every answer says whether it uses your agreed definitions. The same question uses the same definition, for everyone.",
   },
   {
     risk: "Leaked data",
     without: "Sensitive figures go to AI vendors nobody vetted. Personal data ends up in a chat, which can breach GDPR.",
-    with: "The assistant runs in your own cloud and only reads what each role may see. You choose the AI provider, and what it gets to see.",
+    with: "Each colleague gets answers only from data their role may see. The assistant runs in your own cloud, and data leaves it only towards the AI provider you chose.",
   },
   {
     risk: "Runaway costs",
     without: "The AI pulls in more and more data, and the bill grows with it.",
-    with: "You see the cost of every question, with limits per question.",
+    with: "You set a limit per question, and the AI cost of every question is in the log.",
   },
   {
     risk: "Lock-in",
     without: "Your definitions end up inside a vendor's tool. Leaving means starting over.",
-    with: "Your definitions stay in your own systems. You pay AI providers directly; we add no margin.",
+    with: "You can leave without starting over: your definitions stay in your own systems. Your warehouse, cloud and AI provider stay yours too, under your own contracts.",
   },
 ];
 
 const growth = [
-  { what: "Where you ask", today: "Microsoft Teams, Slack", next: "Claude (planned for 2027), Microsoft Copilot" },
+  { what: "Where you ask", today: "Microsoft Teams, Slack", next: "Claude and Microsoft Copilot: developed with our pilot clients" },
   { what: "Where your data lives", today: "Google BigQuery", next: "Snowflake, Amazon Redshift" },
 ];
 
@@ -58,19 +58,19 @@ const ways = [
   {
     href: "/conversational-analytics",
     title: "Conversational analytics",
-    text: "For dbt teams: the business asks questions in Microsoft Teams, and every answer says whether it comes from a governed definition in dbt.",
+    text: "Everyone asks in Microsoft Teams and knows which answers to decide on. For dbt teams: every answer says whether it comes from an agreed definition in dbt.",
     link: "See the tool",
   },
   {
     href: "/services/data-engineering",
     title: "Data platforms",
-    text: "A data and AI platform on open-source tools, on the cloud you choose, that you can extend with conversational analytics.",
+    text: "Your company's data in one place you own, ready to extend with conversational analytics. Built on open-source tools, on the cloud you choose.",
     link: "See data platforms",
   },
   {
     href: "/services/strategy",
     title: "Data & AI strategy",
-    text: "An outside view on your goals: where a data platform, conversational analytics or content creation at scale can help, and how to start.",
+    text: "Know where data and AI help you reach your goals, and how to start. An outside view on where a data platform, conversational analytics or content creation at scale fits.",
     link: "See strategy",
   },
 ];
@@ -78,12 +78,12 @@ const ways = [
 
 <Base
   title="AI answers your whole company can trust"
-  description="Your company is connecting AI assistants like Copilot and Claude to its own data. Mark Your Data makes sure you know which answers to trust, and keeps them safe and affordable, starting with a data analyst in Teams for every employee."
+  description="Mark Your Data gives every employee an AI data analyst in Microsoft Teams. Every answer says whether you can decide on it, and you control your data and costs."
   image={demoVideo.shareImage}
 >
   <Hero
     title="AI answers your whole company can trust"
-    tagline="Your company is connecting AI assistants like Copilot and Claude to its own data. We make sure you know which answers to trust, and keep them safe and affordable. Start with a data analyst in Teams for every employee, and add Copilot or Claude later on the same foundation."
+    tagline="Your company is connecting AI assistants like Copilot and Claude to its own data. With Mark Your Data, every answer says whether you can decide on it, and your data, costs and definitions stay under your control. Start with a data analyst in Teams for every employee, and add Copilot or Claude later on the same foundation."
     photo="/assets/photos/webp/photo_6.webp"
   >
     <p class="hero-actions">
@@ -106,7 +106,7 @@ const ways = [
         }
       </div>
       <p class="promise-line">
-        <em>Your team makes the answers better, one question at a time. We make the product better, one client at a time.</em>
+        <em>Your team makes the answers better, one question at a time.</em>
       </p>
     </div>
   </section>
@@ -168,6 +168,15 @@ const ways = [
         no official answer yet, the assistant says so and passes the question to your data team. They add it once, and
         from then on everyone gets the official answer.
       </p>
+      <p>
+        Your data team stays in control, even when the whole company asks questions. The assistant shows exactly which
+        questions aren't answered well yet, and why. It names what's missing: a dataset, column, rule or filter, or
+        business jargon that isn't in the database.
+      </p>
+      <p>
+        It keeps working when someone on the data team is away, too. Colleagues still see which numbers are official, and
+        where to be careful.
+      </p>
     </div>
   </section>
 
@@ -205,8 +214,9 @@ const ways = [
 
   <section class="section--gray">
     <div class="container container--narrow">
-      <h2>For data teams</h2>
-      <p>Built on dbt and BigQuery, running in your own cloud.</p>
+      <p class="card-meta">For data teams</p>
+      <h2>Your dbt project becomes the source of every AI answer</h2>
+      <p>It works with dbt and BigQuery today. Your own team installs it in your own cloud, so you keep control.</p>
       <a class="text-link" href="/conversational-analytics">See how it works</a>
     </div>
   </section>
