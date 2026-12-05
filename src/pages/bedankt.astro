@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Dank je wel voor je vertrouwen"
+  description="Een persoonlijk bedankje van Mark Schep, met een kleine vraag: wil je een review schrijven?"
+  lang="nl"
+  noindex
+>
+  <Hero
+    eyebrow="Dank je wel"
+    title="Dank je wel voor je vertrouwen"
+    tagline="Een persoonlijk bedankje, en een kleine vraag."
+    photo="/assets/photos/webp/photo_13.webp"
+  />
+
+  <section>
+    <div class="container container--narrow prose bedankt-intro">
+      <img class="editorial-photo editorial-photo--right" src="/assets/photos/webp/photo_9.webp" alt="Mark Schep" />
+      <p>
+        Je hebt deze kaart gekregen omdat we hebben samengewerkt. Je gaf me toegang tot je data, je collega's en je
+        vragen. Dat vertrouwen is voor mij niet vanzelfsprekend, en daarvoor wil ik je bedanken.
+      </p>
+      <p>
+        Bijna al mijn opdrachten kwamen de afgelopen jaren via mensen zoals jij: via een review, een warme aanbeveling of
+        een introductie. Een nieuwe klant kent mij nog niet. Wat jij over onze samenwerking vertelt, weegt voor hen
+        zwaarder dan alles wat ik zelf over mijn werk kan zeggen.
+      </p>
+      <p>
+        Daarom betekent het voor mij heel veel als jij jouw ervaringen met anderen wilt delen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section--gray">
+    <div class="container container--narrow prose">
+      <h2>Mijn vraag aan jou: schrijf een review</h2>
+      <p>
+        Op mijn homepage staat een rij met reviews van klanten. Daar lezen nieuwe klanten hoe het is om met mij te werken.
+        Ik zou het heel fijn vinden als jouw review daar ook bij komt te staan.
+      </p>
+      <p class="hero-actions bedankt-actions">
+        <a class="button button--secondary" href="/#what-clients-say">Bekijk de reviews op de homepage</a>
+      </p>
+      <p>Een paar zinnen is genoeg. Als je niet weet waar je moet beginnen:</p>
+      <ul>
+        <li>Waar stond je voor toen we begonnen?</li>
+        <li>Wat hebben we samen gedaan?</li>
+        <li>Wat is er daarna veranderd, voor jou of je team?</li>
+        <li>Hoe was het om met mij samen te werken?</li>
+      </ul>
+      <p>
+        Schrijf gerust in het Nederlands. De site is Engelstalig, dus ik vertaal je review en stuur je de vertaling ter
+        controle. Ik plaats niets zonder jouw akkoord, ook niet je naam, functie of foto.
+      </p>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="container contact">
+      <div>
+        <img class="contact-photo" src="/assets/photos/webp/photo_1.webp" alt="Mark Schep" />
+        <h2>Laat je review achter</h2>
+        <p>
+          Vul het formulier hiernaast in. Ik neem daarna contact met je op om de tekst en de vertaling samen door te
+          lopen.
+        </p>
+        <p>
+          Schrijf je liever een aanbeveling op
+          <a class="text-link" href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a>? Dat helpt me net zo
+          goed. Laat het me even weten, dan vraag ik of ik hem ook op mijn website mag zetten.
+        </p>
+      </div>
+      <ContactForm
+        lang="nl"
+        subject="Bedankt: een review"
+        messageLabel="Je review"
+        messagePlaceholder="Wat hebben we samen gedaan, en wat leverde het op?"
+        button="Verstuur je review"
+      />
+    </div>
+  </section>
+
+  <section class="section--gray">
+    <div class="container container--narrow prose">
+      <h2>Ken je iemand die mijn hulp goed kan gebruiken?</h2>
+      <p>
+        Een warme aanbeveling is minstens zo waardevol als een review. Denk bijvoorbeeld aan iemand die dit herkent:
+      </p>
+      <ul>
+        <li>
+          collega's moeten voor elk cijfer bij het datateam aankloppen, en wachten lang op een antwoord;
+        </li>
+        <li>
+          ze willen een vraag als "hoeveel klanten zijn we dit kwartaal kwijtgeraakt?" gewoon in Teams kunnen stellen,
+          en een antwoord krijgen waar ze op kunnen bouwen;
+        </li>
+        <li>ze experimenteren met AI, maar weten niet of ze de cijfers die eruit komen kunnen vertrouwen;</li>
+        <li>de cijfers staan verspreid over systemen en Excel-bestanden, en iedereen noemt een ander getal.</li>
+      </ul>
+      <p>
+        Denk je bij een collega of oud-collega meteen aan mij? Een introductie via
+        <a class="text-link" href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a> of een appje is genoeg.
+      </p>
+      <p>Nogmaals dank voor de samenwerking.</p>
+      <p>Mark</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bedankt-intro::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  /* Buttons on a light background: the site's secondary button is made for the dark hero. */
+  .bedankt-actions {
+    justify-content: flex-start;
+  }
+  .bedankt-actions .button {
+    text-decoration: none;
+  }
+  .bedankt-actions .button--secondary {
+    color: var(--charcoal);
+    border-color: var(--charcoal);
+    box-shadow: none;
+  }
+  .bedankt-actions .button--secondary:hover {
+    background: var(--charcoal);
+    color: var(--white);
+  }
+</style>

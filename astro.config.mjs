@@ -8,7 +8,7 @@ export default defineConfig({
   build: { format: "file" },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(demo|thank-you|kerst)$/.test(page),
+      filter: (page) => !/\/(demo|thank-you|kerst|bedankt)$/.test(page),
     }),
   ],
 });
