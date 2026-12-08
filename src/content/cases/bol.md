@@ -37,7 +37,7 @@ Optimizing content at this scale introduced three problems that ruled out every 
 
 > Think big, start small.
 
-We didn't begin with a million pages. We began with one experiment on one product category with one clear hypothesis: can AI-generated content outperform the existing copy on organic traffic?
+We didn't begin with a million pages. We began with a few small product groups and the simplest content type there is: the meta title. One clear hypothesis: can AI-generated content outperform the existing copy on organic traffic?
 
 To answer that, we built four things:
 
@@ -53,11 +53,25 @@ To answer that, we built four things:
 
 ## Make it work, make it better, make it scale
 
-The first experiment worked. Traffic went up. We measured it with statistical confidence.
+The first experiment worked. Traffic went up. We measured it with statistical confidence. From there, each step took on more pages or a harder kind of text.
 
-From there, we made it better: refined the prompts, tightened the validation, improved the grouping methodology. Each iteration gave us a clearer picture of which changes raised organic traffic.
+### Step 1: meta titles on over a million pages
 
-Then we scaled. The same system that ran one experiment on one category rolled out to millions of pages across the catalogue. What started as a proof of concept became bol.com's standard approach to content optimization. By the time we are finished, their team can run new experiments themselves.
+We refined the prompts, tightened the validation and improved the grouping methodology. Eventually we scaled the meta titles from a few product groups to over a million pages across the catalogue.
+
+### Step 2: list page descriptions
+
+Next came longer and more complex texts: descriptions for list pages. A description has to cover a whole product range, not one item, and still read well and stay accurate. The same pipeline of sampling, generation, validation and measurement carried over.
+
+### Step 3: helpful content that only bol can write
+
+The latest step is the most complex text: content that helps shoppers choose and that only bol can write, because it builds on bol's own data. Each answer is written to stand on its own, so it still makes sense when it's taken out of the page. That way search engines and AI assistants can quote it as a source.
+
+Shoppers get answers to the questions they ask before they buy, right on the list page. Below is the generated content on bol's list page for artificial Christmas trees: how to pick a tree that looks real, the pros and cons, the difference between PVC and PE, and how to make the tree look as full as in the photos. Each answer builds on bol's product descriptions and customer reviews, and points to the filters that narrow the list.
+
+<figure class="screenshot"><a href="/assets/images/wide/bol_generated_content_example.webp" target="_blank" rel="noopener"><img src="/assets/images/wide/bol_generated_content_example.webp" alt="Generated Dutch content on bol's list page for artificial Christmas trees, with questions and answers on choosing a realistic tree, pros and cons, PVC and PE materials, making the tree look full, and hinged or hook-in branches." width="1520" height="806" loading="lazy" /></a><figcaption>Generated content on bol's list page for artificial Christmas trees, in Dutch as it appears on the site.</figcaption></figure>
+
+What started as a proof of concept became bol.com's standard approach to content optimization. By the time we are finished, their team can run new experiments themselves.
 
 ## Automated display banner generation
 
